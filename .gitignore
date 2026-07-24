@@ -1,0 +1,21 @@
+# Ignore everything unless it is explicitly part of the repository.
+*
+
+!/.gitignore
+!/.github/
+!/.github/**
+
+!/README.md
+!/LICENSE
+!/LICENSE.*
+!/*.go
+!/go.mod
+!/go.sum
+!/go.work
+
+!/example/
+!/example/**/
+!/example/**/*.go
+!/example/Makefile
+!/example/go.mod
+!/example/go.sum
