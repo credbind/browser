@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/sukujgrg/browser"
+	"github.com/credbind/browser"
 )
 
 func main() {
