@@ -1,3 +1,3 @@
-module github.com/credbind/browser
+module github.com/credbind/browser-go
 
 go 1.22

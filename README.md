@@ -14,7 +14,7 @@ package main
 import (
     "fmt"
 
-    "github.com/credbind/browser"
+    "github.com/credbind/browser-go"
 )
 
 func launchLogin() error {
@@ -28,7 +28,7 @@ func launchLogin() error {
 Install it with:
 
 ```sh
-go get github.com/credbind/browser
+go get github.com/credbind/browser-go
 ```
 
 ## Try it
@@ -74,7 +74,7 @@ Use the browser's Windows executable through its `/mnt/c` path:
 
 ```sh
 BROWSER='/mnt/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' \
-  go run ./example/open https://github.com/credbind/browser
+  go run ./example/open https://github.com/credbind/browser-go
 ```
 
 ### Windows PowerShell
@@ -83,7 +83,7 @@ Set `BROWSER` in the PowerShell environment before running the example:
 
 ```powershell
 $env:BROWSER = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
-go run .\example\open https://github.com/credbind/browser
+go run .\example\open https://github.com/credbind/browser-go
 ```
 
 The value is treated as one executable path, not as a shell command. The URL is
