@@ -1,4 +1,4 @@
-# browser
+# browser-go
 
 `browser` is a small Go library that starts a request to open an HTTP or HTTPS
 URL in a browser.
@@ -94,3 +94,24 @@ is never interpreted as a shell command.
 Only absolute `http` and `https` URLs with a host are accepted. `Open` returns
 validation and process-start errors to the caller and does not log or exit the
 calling program.
+
+## Print-only operation
+
+Applications that explicitly select a manual browser flow can validate and
+print the URL without consulting `BROWSER` or starting any process:
+
+```go
+if err := browser.Print(os.Stdout, authorizationURL); err != nil {
+    return err
+}
+```
+
+`Print` writes the exact validated URL followed by one newline. It returns
+writer errors and never silently falls back to launching a browser.
+
+## Scope and provenance
+
+This package remains limited to validated HTTP(S) URL opening and explicit
+printing. It contains no OIDC, OAuth, CredBind token, provider, or SSH protocol
+behavior. See `PROVENANCE.md` for the preserved implementation history and
+`LICENSE` for the original MIT notice.

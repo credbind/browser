@@ -1,6 +1,7 @@
 package browser
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -82,6 +83,50 @@ func TestOpenUsesBrowserOverride(t *testing.T) {
 	}
 	if len(gotArgs) != 1 || gotArgs[0] != rawURL {
 		t.Errorf("arguments = %#v, want URL as one argument", gotArgs)
+	}
+}
+
+func TestPrintWritesValidatedURLWithoutLaunching(t *testing.T) {
+	t.Setenv("BROWSER", "must-not-launch")
+
+	oldLookPath := lookPath
+	t.Cleanup(func() { lookPath = oldLookPath })
+	lookPath = func(string) (string, error) {
+		t.Fatal("Print consulted BROWSER")
+		return "", nil
+	}
+
+	const rawURL = "https://example.com/login?state=a%26b#fragment"
+	var output bytes.Buffer
+	if err := Print(&output, rawURL); err != nil {
+		t.Fatalf("Print() error = %v", err)
+	}
+	if got, want := output.String(), rawURL+"\n"; got != want {
+		t.Fatalf("Print() output = %q, want %q", got, want)
+	}
+}
+
+func TestPrintRejectsInvalidInput(t *testing.T) {
+	var output bytes.Buffer
+	if err := Print(&output, "file:///etc/passwd"); err == nil {
+		t.Fatal("Print() error = nil")
+	}
+	if output.Len() != 0 {
+		t.Fatalf("Print() wrote %q for invalid input", output.String())
+	}
+	if err := Print(nil, "https://example.com"); err == nil {
+		t.Fatal("Print(nil) error = nil")
+	}
+}
+
+type failingWriter struct{}
+
+func (failingWriter) Write([]byte) (int, error) { return 0, errors.New("write failed") }
+
+func TestPrintReportsWriterFailure(t *testing.T) {
+	err := Print(failingWriter{}, "https://example.com")
+	if err == nil || !strings.Contains(err.Error(), "print URL") {
+		t.Fatalf("Print() error = %v", err)
 	}
 }
 

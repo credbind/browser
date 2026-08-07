@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"net/url"
 	"os"
 	"os/exec"
@@ -23,6 +24,22 @@ import (
 // wait for or verify browser navigation.
 func Open(rawURL string) error {
 	return OpenContext(context.Background(), rawURL)
+}
+
+// Print validates rawURL and writes it followed by one newline. It never
+// consults BROWSER or starts a launcher. Callers use this explicitly selected
+// path when a user must open an authorization URL themselves.
+func Print(writer io.Writer, rawURL string) error {
+	if writer == nil {
+		return errors.New("browser: nil print writer")
+	}
+	if err := validateURL(rawURL); err != nil {
+		return err
+	}
+	if _, err := fmt.Fprintln(writer, rawURL); err != nil {
+		return fmt.Errorf("browser: print URL: %w", err)
+	}
+	return nil
 }
 
 // OpenContext is like Open, but accepts a context that is checked before the

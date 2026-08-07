@@ -6,4 +6,6 @@
 //
 // The package starts a launch request and returns without waiting for browser
 // navigation. A nil error does not confirm that the browser displayed the URL.
+// Print is the explicitly selected, launch-free path for showing a validated
+// URL to a user.
 package browser

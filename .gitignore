@@ -6,6 +6,7 @@
 !/.github/**
 
 !/README.md
+!/PROVENANCE.md
 !/LICENSE
 !/LICENSE.*
 !/*.go

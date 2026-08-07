@@ -22,7 +22,10 @@ func openDefault(ctx context.Context, rawURL string) error {
 	if err := ctx.Err(); err != nil {
 		return err
 	}
+	return shellExecuteURL(rawURL)
+}
 
+var shellExecuteURL = func(rawURL string) error {
 	proc, err := loadShellExecuteW()
 	if err != nil {
 		return err
